@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache" />
+  <title>甜啦啦 · 手作面包店</title>
+  <meta name="description" content="甜啦啦手作面包店。集美大学诚毅学院玻璃房。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=14" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥐</text></svg>" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <a class="nav-brand" href="#top">
+      <span class="nav-mark">甜</span>
+      <span class="nav-name">甜啦啦</span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#story">故事</a>
+      <a href="#menu">菜单</a>
+      <a href="#cc">cc</a>
+      <a href="#today">今日出炉</a>
+      <a href="#visit">到店</a>
+      <a class="nav-cta" href="#order">预约取餐</a>
+    </nav>
+    <div class="nav-tools">
+      <button class="nav-cart" id="cartBtn" type="button" aria-label="打开购物车" onclick="window.tianlalaOpenCart && window.tianlalaOpenCart(event)">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path fill="currentColor" d="M7 6V5a5 5 0 0 1 10 0v1h3l-1.2 13.1A2 2 0 0 1 16.81 21H7.19a2 2 0 0 1-1.99-1.9L4 6h3zm2 0h6V5a3 3 0 0 0-6 0v1z"/>
+        </svg>
+        <span class="cart-count" id="cartCount" hidden>0</span>
+      </button>
+      <button class="nav-toggle" id="navToggle" aria-label="打开菜单">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-media">
+        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=2000&q=80" alt="刚出炉的手工面包" />
+      </div>
+      <div class="hero-veil"></div>
+      <div class="hero-copy">
+        <p class="eyebrow">TIAN LALA BAKERY · EST. 2024</p>
+        <h1>甜啦啦</h1>
+        <p class="hero-lead">每天一口甜，生活啦啦响。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#menu">看看今天烤了什么</a>
+          <a class="btn btn-ghost" href="#visit">来店坐坐</a>
+        </div>
+      </div>
+      <div class="hero-meta">
+        <span>周二至周日 08:00–23:00</span>
+        <span>集美大学诚毅学院玻璃房</span>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>手作泡芙</span><span>菠萝吐司</span><span>焦糖杏仁包</span><span>水果盒子蛋糕</span><span>芒果盒子蛋糕</span>
+        <span>手作泡芙</span><span>菠萝吐司</span><span>焦糖杏仁包</span><span>水果盒子蛋糕</span><span>芒果盒子蛋糕</span>
+      </div>
+    </div>
+
+    <section class="story" id="story">
+      <div class="story-grid">
+        <div class="story-text">
+          <p class="eyebrow">OUR STORY</p>
+          <h2>玻璃房那家，<br />刚出炉就香到路上的店。</h2>
+          <p>甜啦啦不大，只有一层玻璃门、一张长木桌，和一整面还在呼吸的发酵箱。</p>
+          <p class="story-lead">这只是缘分开始的地方。</p>
+          <p>我和 cc 都在诚毅学院玻璃房兼职，但不是同一班。我在店里的时候，她常常跑过来，给我带点吃的，一起抽根烟再走。</p>
+        </div>
+        <div class="story-photos">
+          <figure class="photo photo-hero">
+            <img src="assets/story/shop-front.jpg" alt="甜啦啦门店外观" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu" id="menu">
+      <div class="section-head">
+        <p class="eyebrow">THE MENU</p>
+        <h2>手作菜单</h2>
+        <p>按你想吃的选，加入购物车后可在右上角结算或预约取餐。</p>
+      </div>
+      <div class="filters" id="filters">
+        <button class="chip is-on" data-filter="all">全部</button>
+        <button class="chip" data-filter="bread">面包</button>
+        <button class="chip" data-filter="pastry">点心</button>
+        <button class="chip" data-filter="cake">蛋糕</button>
+              </div>
+      <div class="menu-grid" id="menuGrid"></div>
+    </section>
+
+
+    <section class="cc" id="cc">
+      <div class="cc-head">
+        <p class="eyebrow">SPECIAL ZONE</p>
+        <h2>cc 专区</h2>
+        <p>限定单品。果冻、中南海，还有 cc 亲送小甜筒。</p>
+      </div>
+      <div class="cc-grid">
+      <article class="cc-card">
+        <figure class="cc-photo">
+          <img src="assets/cc/cici-apple.jpg" alt="喜之郎CICI 苹果味果汁果冻爽 150g" width="500" height="500" />
+        </figure>
+        <div class="cc-info">
+          <h3>喜之郎CICI 苹果味果汁果冻爽 150g</h3>
+          <p class="cc-tagline">添加果汁，椰果粒，清爽香甜</p>
+          <div class="cc-price-row">
+            <strong>¥3.5</strong>
+          </div>
+          <dl class="cc-specs">
+            <div><dt>品牌</dt><dd>喜之郎</dd></div>
+            <div><dt>口味</dt><dd>苹果味</dd></div>
+            <div><dt>净含量</dt><dd>150g</dd></div>
+            <div><dt>箱装量</dt><dd>30</dd></div>
+          </dl>
+          <p class="cc-desc">可吸果冻，添加真实果汁和 Q 弹椰果粒。直接吸食或冷藏后更爽。</p>
+          <div class="cc-actions">
+            <label class="qty-field">
+              数量
+              <input id="ccQty" type="number" min="1" max="30" value="1" />
+            </label>
+            <button class="btn btn-primary" id="ccAddBtn" type="button">加入购物车</button>
+          </div>
+        </div>
+      </article>
+      <article class="cc-card">
+        <figure class="cc-photo cc-photo-dark">
+          <img src="assets/cc/zhongnanhai-blueberry.jpg" alt="中南海 蓝莓薄荷爆珠" />
+        </figure>
+        <div class="cc-info">
+          <h3>中南海 蓝莓·薄荷爆珠</h3>
+          <p class="cc-tagline">ZHONGNANHAI · 星空硬盒中支</p>
+          <div class="cc-price-row">
+            <strong>¥25</strong>
+          </div>
+          <dl class="cc-specs">
+            <div><dt>品牌</dt><dd>中南海</dd></div>
+            <div><dt>口味</dt><dd>蓝莓薄荷爆珠</dd></div>
+            <div><dt>规格</dt><dd>硬盒 20 支</dd></div>
+            <div><dt>类型</dt><dd>中支爆珠</dd></div>
+          </dl>
+          <p class="cc-desc">深蓝星空包装，蓝莓果香配薄荷凉感。未捏爆珠时烟香偏淡；捏破后清甜带凉。吸烟有害健康，未满 18 周岁请勿购买。</p>
+          <div class="cc-actions">
+            <label class="qty-field">
+              数量
+              <input id="znQty" type="number" min="1" max="20" value="1" />
+            </label>
+            <button class="btn btn-primary" id="znAddBtn" type="button">加入购物车</button>
+          </div>
+        </div>
+      </article>
+      <article class="cc-card cc-card-live">
+        <figure class="cc-photo cc-photo-live">
+          <img src="assets/cc/cc-cone.jpg" alt="cc 亲送小甜筒" />
+          <span class="cc-sparkle" aria-hidden="true">🍦</span>
+          <span class="cc-sparkle cc-sparkle-2" aria-hidden="true">✨</span>
+        </figure>
+        <div class="cc-info">
+          <h3>cc 亲送小甜筒</h3>
+          <p class="cc-tagline">真人出镜 · 紫发限定</p>
+          <div class="cc-price-row">
+            <strong>¥999</strong>
+          </div>
+          <dl class="cc-specs">
+            <div><dt>出品</dt><dd>cc 亲送</dd></div>
+            <div><dt>口味</dt><dd>原味甜筒</dd></div>
+            <div><dt>状态</dt><dd>当时还是紫发</dd></div>
+            <div><dt>场景</dt><dd>在选吃的呢</dd></div>
+          </dl>
+          <p class="cc-desc">cc真人亲送小甜筒🍦当时还是紫发，在选吃的呢。</p>
+          <div class="cc-actions">
+            <label class="qty-field">
+              数量
+              <input id="coneQty" type="number" min="1" max="9" value="1" />
+            </label>
+            <button class="btn btn-primary" id="coneAddBtn" type="button">加入购物车</button>
+          </div>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <section class="today" id="today">
+      <div class="today-card">
+        <div class="today-copy">
+          <p class="eyebrow">FRESH TODAY</p>
+          <h2>今日出炉</h2>
+          <p class="today-date" id="todayDate"></p>
+          <ul class="today-list" id="todayList"></ul>
+          <p class="today-note">数量有限，售完即止。想吃的款可以先预约。</p>
+        </div>
+        <div class="today-photos">
+          <figure class="today-photo">
+            <img src="assets/story/case-1.jpg" alt="今日橱窗 一" />
+          </figure>
+          <figure class="today-photo">
+            <img src="assets/story/case-2.jpg" alt="今日橱窗 二" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="visit" id="visit">
+      <div class="visit-grid">
+        <div>
+          <p class="eyebrow">VISIT US</p>
+          <h2>来店坐坐</h2>
+          <p class="visit-lead">店里有座位，也欢迎外带。周末上午容易售罄，建议先预约。</p>
+          <ul class="visit-info">
+            <li>
+              <span>地址</span>
+              <strong>厦门市集美大学诚毅学院玻璃房</strong>
+            </li>
+            <li>
+              <span>时间</span>
+              <strong>周二至周日 08:00–23:00<br />周一休息</strong>
+            </li>
+            <li>
+              <span>电话</span>
+              <strong><a href="tel:13317628416">133 1762 8416</a></strong>
+            </li>
+            <li>
+              <span>路线</span>
+              <strong>下宿舍5号楼直走右拐，步行六分钟</strong>
+            </li>
+          </ul>
+        </div>
+        <div class="visit-map" role="img" aria-label="甜啦啦门店示意">
+          <img src="assets/story/counter.jpg" alt="收银员视角" />
+          <div class="map-pin">
+            <b>甜啦啦</b>
+            <small>集美大学诚毅学院玻璃房</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="order" id="order">
+      <div class="order-wrap">
+        <div>
+          <p class="eyebrow">RESERVE</p>
+          <h2>预约取餐</h2>
+          <p>填好时间和想吃的款，我们会按预约单独留炉。</p>
+          <div class="wishlist" id="wishlist">
+            <h3>购物车商品</h3>
+            <ul id="wishList"></ul>
+            <p class="empty" id="wishEmpty">还是空的。去菜单或 cc 专区加入购物车。</p>
+          </div>
+        </div>
+        <form class="order-form" id="orderForm">
+          <label>
+            称呼
+            <input type="text" name="name" placeholder="怎么称呼你" required />
+          </label>
+          <label>
+            电话
+            <input type="tel" name="phone" placeholder="方便联系的手机号" required />
+          </label>
+          <label>
+            取餐日期
+            <input type="date" name="date" required />
+          </label>
+          <label>
+            取餐时段
+            <select name="slot" required>
+              <option value="">请选择</option>
+              <option>08:00–10:00 晨间炉</option>
+              <option>10:00–13:00 午间</option>
+              <option>14:00–17:00 下午茶</option>
+              <option>17:00–19:30 傍晚</option>
+              <option>19:30–22:30 晚间</option>
+            </select>
+          </label>
+          <label class="full">
+            备注
+            <textarea name="note" rows="3" placeholder="过敏原、少糖、想写在蛋糕上的字……"></textarea>
+          </label>
+          <button class="btn btn-primary full" type="submit">提交预约</button>
+          <p class="form-ok" id="formOk" hidden>预约已记下。到店报称呼即可取餐。</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand">
+      <span class="nav-mark">甜</span>
+      <div>
+        <strong>甜啦啦</strong>
+        <p>每天一口甜，生活啦啦响。</p>
+      </div>
+    </div>
+    <p>© 2026 甜啦啦手作面包店</p>
+  </footer>
+
+
+  <div class="cart-mask" id="cartMask" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="cart-head">
+      <h2>购物车</h2>
+      <button class="cart-close" id="cartClose" type="button" aria-label="关闭购物车">×</button>
+    </div>
+    <ul class="cart-list" id="cartItems"></ul>
+    <p class="cart-empty" id="cartEmpty">购物车是空的</p>
+    <div class="cart-foot">
+      <div class="cart-total">合计 <strong id="cartTotal">¥0</strong></div>
+      <button class="btn btn-primary full" id="cartCheckout" type="button">去结算</button>
+      <button class="cart-clear" id="cartClear" type="button">清空购物车</button>
+    </div>
+  </aside>
+  <div class="toast" id="toast" hidden>已加入购物车</div>
+
+  <script src="js/main.js?v=14"></script>
+</body>
+</html>
